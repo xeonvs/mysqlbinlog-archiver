@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-03-03T10:00:00+00:00",
+  "instances_total": 1,
+  "metrics_url_enabled": true,
+  "metrics_due": true,
+  "metrics_success": true,
+  "metrics_error": "",
+  "instances": [
+    {
+      "source_fqdn": "mysql-01.example.com",
+      "status": "running",
+      "source_reachable": true,
+      "files_count": 12,
+      "bytes_total": 7340032,
+      "last_error_ts": 0,
+      "last_success_ts": 1700000000
+    }
+  ]
+}

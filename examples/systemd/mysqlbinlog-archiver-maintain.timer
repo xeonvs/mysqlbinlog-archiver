@@ -1,0 +1,13 @@
+[Unit]
+Description=MySQL binlog archiver maintain schedule
+
+[Timer]
+OnBootSec=120
+OnUnitActiveSec=900
+RandomizedDelaySec=120
+AccuracySec=1s
+Persistent=true
+Unit=mysqlbinlog-archiver-maintain.service
+
+[Install]
+WantedBy=timers.target

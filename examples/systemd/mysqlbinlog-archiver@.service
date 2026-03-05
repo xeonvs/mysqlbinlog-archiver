@@ -1,0 +1,25 @@
+[Unit]
+Description=MySQL binlog archiver stream (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=archiver
+Group=archiver
+UMask=0077
+WorkingDirectory=/var/lib/mysqlbinlog_archiver
+Environment=PYTHONUNBUFFERED=1
+# Adjust binary path to your install location, e.g. output of: command -v mysql-binlog-archiver
+ExecStart=/usr/local/bin/mysql-binlog-archiver stream --instance /etc/mysqlbinlog_archiver/instances/%i.json --state-dir /var/lib/mysqlbinlog_archiver/state --log-dir /var/log/mysqlbinlog_archiver --backoff-initial-seconds 5 --backoff-max-seconds 300
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=MySQL binlog archiver maintain cycle
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=archiver
+Group=archiver
+UMask=0077
+WorkingDirectory=/var/lib/mysqlbinlog_archiver
+Environment=PYTHONUNBUFFERED=1
+# Adjust binary path to your install location, e.g. output of: command -v mysql-binlog-archiver
+ExecStart=/usr/local/bin/mysql-binlog-archiver maintain --instances-dir /etc/mysqlbinlog_archiver/instances --state-dir /var/lib/mysqlbinlog_archiver/state --reports-dir /var/lib/mysqlbinlog_archiver/reports --retention-days 14 --close-after-seconds 900 --retention-interval-seconds 900 --metrics-interval-seconds 300 --metrics-url= --metrics-timeout-seconds 5 --metrics-retries 2 --precheck-timeout-seconds 3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true

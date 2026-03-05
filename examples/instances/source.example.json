@@ -1,0 +1,11 @@
+{
+  "source_fqdn": "mysql-01.example.com",
+  "source_id": "mysql-01.example.com",
+  "connect_host": "mysql-01.example.com",
+  "port": 3306,
+  "server_id": 4242,
+  "defaults_file": "/etc/mysqlbinlog_archiver/instances/mysql-01.example.com.my.cnf",
+  "binlog_dir": "/opt/backups/mysql-01.example.com/mysql/binlog",
+  "bootstrap_policy": "latest",
+  "bootstrap_file": ""
+}

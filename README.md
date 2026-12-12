@@ -43,7 +43,6 @@ For development:
 
 ```bash
 python -m pip install -e '.[dev]'
-python -m pip install pylint
 ```
 
 ### Mode B: system-wide install (no venv)

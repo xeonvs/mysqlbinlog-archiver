@@ -4,26 +4,31 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-test:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    container: python:3.10-bookworm
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup Python
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.10"
+      # Repository policy permits local actions only.
+      - name: Check out the exact PR merge commit
+        run: |
+          git init -q
+          git fetch --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -e ".[dev]"
 
-      - name: Run pytest
-        run: python -m pytest -q
-
-      - name: Run pylint
-        run: python -m pylint src/mysql_binlog_archiver
+      - name: Validate
+        run: |
+          python3 -m py_compile src/mysql_binlog_archiver/*.py
+          python3 -m ruff check .
+          python3 -m mypy src
+          python3 -m pytest -q
+          python3 -m pylint src/mysql_binlog_archiver
